@@ -312,4 +312,6 @@ Browse the ready-made recipes: https://docs.typesafe.ai/ → **Cookbooks**.
 
 ---
 
+⭐ **Did this help?** A star helps other beginners find it. Spotted a mistake? [Open an issue](https://github.com/mrinalsinghraja/typesafe-easy-guide/issues).
+
 <sub>Unofficial community guide by [@mrinalsinghraja](https://github.com/mrinalsinghraja). Not affiliated with TypeSafe AI. Screenshots show docs.typesafe.ai and console.typesafe.ai as of Sept 2026. Prices and numbers come from TypeSafe's public cookbooks and may change, so check the official docs.</sub>
