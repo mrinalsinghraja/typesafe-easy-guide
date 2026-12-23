@@ -14,14 +14,6 @@
   --bad:#c92a2a; --bad-soft:#fff5f5; --code:#f4f2ec; --warn-soft:#fff9db;
   --blue:#1c7ed6; --blue-soft:#e7f5ff; --term:#15151c; --term-ink:#e6e6ef;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f0f14; --panel:#17171f; --ink:#ececf1; --muted:#a3a3b5; --line:#2a2a36;
-    --accent:#f06595; --accent-soft:#2a1520; --good:#51cf66; --good-soft:#12251a;
-    --bad:#ff6b6b; --bad-soft:#2a1414; --code:#1e1e28; --warn-soft:#2a2512;
-    --blue:#4dabf7; --blue-soft:#101f2e; --term:#09090d; --term-ink:#e6e6ef;
-  }
-}
 :root[data-theme="dark"]{
   --bg:#0f0f14; --panel:#17171f; --ink:#ececf1; --muted:#a3a3b5; --line:#2a2a36;
   --accent:#f06595; --accent-soft:#2a1520; --good:#51cf66; --good-soft:#12251a;
@@ -887,7 +879,7 @@ Maths, dates, counting    → always in code</code></pre>
   var root=document.documentElement, btn=document.getElementById('themeBtn');
   try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
   btn.onclick=function(){
-    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark=root.getAttribute('data-theme')==='dark';
     var t=dark?'light':'dark'; root.setAttribute('data-theme',t);
     try{localStorage.setItem('theme',t);}catch(e){}
   };
@@ -930,7 +922,7 @@ Maths, dates, counting    → always in code</code></pre>
 </script>
 <script type="module">
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-const dark = document.documentElement.getAttribute('data-theme')==='dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+const dark = document.documentElement.getAttribute('data-theme')==='dark';
 mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', flowchart: { htmlLabels: true, curve: 'basis' } });
 // Render each chart with its own stable id so their styles never collide.
 const blocks = [...document.querySelectorAll('.mermaid')];
