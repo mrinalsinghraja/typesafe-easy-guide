@@ -38,7 +38,7 @@ header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:14px 0 18px;font-weight:800;letter-spacing:-.02em}
 .lede{font-size:20px;color:var(--muted);max-width:720px;margin:0}
 .oneline{margin-top:28px;padding:18px 22px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;font-size:18px}
-.paths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));margin-top:28px}
+.paths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));margin-top:28px}
 .path{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .path:hover{border-color:var(--accent)}
 .path b{display:block;font-size:17px;margin-bottom:4px}
@@ -140,6 +140,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
   <div class="paths">
     <a class="path" href="#quickstart"><b>🚀 I just want it working</b><span>A 10-minute setup checklist that's been tested end to end.</span></a>
     <a class="path" href="#jev"><b>🧠 I want to understand it</b><span>How Jev works, confidence, and the token maths behind the savings.</span></a>
+    <a class="path" href="#real-bill"><b>💸 Show me a real bill</b><span>122 million tokens for $4.61, and what they were used for.</span></a>
     <a class="path" href="#skill"><b>🤖 I use Claude Code</b><span>What /typesafe:typesafe-ai does, and how to get the most from it.</span></a>
   </div>
 </div></header>
@@ -601,7 +602,31 @@ raw: team=technical (0.86) urgent=0.98 refund=0.02 frustration=1.00</pre></div>
 <!-- ============================================================ 8 -->
 <section id="money">
   <h2><span class="n">08</span>How it saves money and tokens</h2>
-  <p class="sub">Where the savings come from, with the maths.</p>
+  <p class="sub">Where the savings come from, with a real bill and the maths.</p>
+
+  <h3 id="real-bill">A real bill: 122 million tokens for $4.61</h3>
+  <p>This is my own TypeSafe usage page for one week in December 2026. Nearly all of it is one day's work.</p>
+  <figure><img src="assets/screens/real-usage-dec-2026.png" width="1032" height="1008" style="height:auto" alt="TypeSafe usage page for seven days: 4.61 dollars spent, 122,438,683 tokens and 119,951 requests, nearly all on 22 December" loading="lazy"><figcaption>My usage page on console.typesafe.ai, last 7 days, captured 23 December 2026 and cropped to the charts.</figcaption></figure>
+  <div class="twin">
+    <div class="card"><b>The job</b>
+      <p>I build <a href="https://kannada.msrx.co.in">Namaskara Kannada</a>, a free site that teaches Kannada through 12 other Indian languages. Jev checked every line of its text, about 39,000 lines, for meaning and natural wording. I ran that check three times in a day, fixing lines in between.</p>
+    </div>
+    <div class="card"><b>What came back</b>
+      <p>The last run marked about 9 in 10 lines OK and flagged about 3,700 for a closer look. A flag is a lead, not a verdict: some were false alarms, and native speakers still have the final say.</p>
+    </div>
+  </div>
+  <h4>The same number of tokens at other list prices</h4>
+  <div class="tablewrap"><table>
+    <tr><th>Model</th><th>Cost</th></tr>
+    <tr><td><b>⚡ Jev (what I actually paid)</b></td><td><b>$4.61</b></td></tr>
+    <tr><td>Small models: Claude Haiku 5.5, GPT-6 Luna</td><td>about $18</td></tr>
+    <tr><td>Mid-size: Claude Sonnet 5.6, GPT-6.2 Sol</td><td>about $350</td></tr>
+    <tr><td>Claude Opus 5.6</td><td>about $700</td></tr>
+    <tr><td>Top models: Claude Fable 5.2, GPT-6.3 Astra</td><td>about $1,400</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:14px">An estimate, not a second bill: 109.0M input + 13.4M output tokens at the standard list prices on 23 December 2026 (<a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude</a>, <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>). Other models count tokens differently, and batch or caching discounts would lower their cost. I compared price here, not quality.</p>
+
+  <h3>Why it costs so little</h3>
 
   <div class="twin">
     <div class="card"><span class="tag easy">Easy-peasy</span>
@@ -819,6 +844,8 @@ flowchart TD
     <tr><td>🛡️ LLM guardrails</td><td>is this input or output harmful / off-policy?</td><td>Noul + Score</td><td><a href="https://docs.typesafe.ai/cookbooks/llm_guardrails">Guardrails</a></td></tr>
     <tr><td>🪜 Cheap extraction</td><td>is the cheap model's field wrong?</td><td>Noul per field</td><td><a href="https://docs.typesafe.ai/cookbooks/sde_cascade">SDE cascade</a></td></tr>
     <tr><td>🧑‍💼 Resume screener</td><td>fit per skill; code weights them</td><td>Score per skill</td><td><a href="https://docs.typesafe.ai/patterns/composite-scoring">Composite scoring</a></td></tr>
+    <tr><td>🌐 Translation checker</td><td>does each line keep the meaning and sound natural?</td><td>Score per line</td><td><a href="#real-bill">Real example above</a></td></tr>
+    <tr><td>📝 Content quality check</td><td>is this product text, help page or subtitle clear and correct?</td><td>Score + Noul per item</td><td><a href="https://docs.typesafe.ai/patterns/composite-scoring">Composite scoring</a></td></tr>
   </table></div>
   <p>All recipes: <a href="https://docs.typesafe.ai/cookbooks">docs.typesafe.ai/cookbooks</a>. With the skill installed, try <code>/typesafe:typesafe-ai build the review analyzer idea in ~/development</code>.</p>
 </section>
@@ -880,7 +907,7 @@ Maths, dates, counting    → always in code</code></pre>
 </section>
 
 </main>
-<footer><div class="wrap">Unofficial community guide by <a href="https://github.com/mrinalsinghraja">@mrinalsinghraja</a>. Not affiliated with TypeSafe AI, Anthropic or Groq. Screenshots show docs.typesafe.ai and console.typesafe.ai as of September 2026. Terminal outputs are from a real run with jev-1.13.0 and typesafe-sdk 0.7.1. Prices, limits and figures come from TypeSafe's public docs and cookbooks and may change, so always check the official docs.</div></footer>
+<footer><div class="wrap">Unofficial community guide by <a href="https://github.com/mrinalsinghraja">@mrinalsinghraja</a>. Not affiliated with TypeSafe AI, Anthropic or Groq. Screenshots show docs.typesafe.ai and console.typesafe.ai as of September 2026, and my own usage page as of December 2026. Terminal outputs are from a real run with jev-1.13.0 and typesafe-sdk 0.7.1. Apart from my own usage figures and the Claude and OpenAI list prices, prices, limits and figures come from TypeSafe's public docs and cookbooks and may change, so always check the official docs.</div></footer>
 
 <script>
 (function(){

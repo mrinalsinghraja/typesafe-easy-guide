@@ -172,6 +172,28 @@ The AI gives you **evidence** (numbers), and your code sets the **rules**. You c
 
 ## 4. 🏆 The 7 golden rules for low cost + high speed
 
+### 💸 First, a real bill: 122 million tokens for $4.61
+
+This is my own TypeSafe usage page for one week in December 2026. Nearly all of it is one day's work.
+
+![TypeSafe usage page for seven days: 4.61 dollars spent, 122,438,683 tokens and 119,951 requests, nearly all on 22 December](assets/screens/real-usage-dec-2026.png)
+
+**The job:** I build [Namaskara Kannada](https://kannada.msrx.co.in), a free site that teaches Kannada through 12 other Indian languages. Jev checked every line of its text, about 39,000 lines, for meaning and natural wording. I ran that check three times in a day, fixing lines in between.
+
+**What came back:** the last run marked about 9 in 10 lines OK and flagged about 3,700 for a closer look. A flag is a lead, not a verdict: some were false alarms, and native speakers still have the final say.
+
+**The same number of tokens at other list prices:**
+
+| Model | Cost |
+|---|---|
+| ⚡ **Jev (what I actually paid)** | **$4.61** |
+| Small models: Claude Haiku 5.5, GPT-6 Luna | about $18 |
+| Mid-size: Claude Sonnet 5.6, GPT-6.2 Sol | about $350 |
+| Claude Opus 5.6 | about $700 |
+| Top models: Claude Fable 5.2, GPT-6.3 Astra | about $1,400 |
+
+<sub>An estimate, not a second bill: 109.0M input + 13.4M output tokens at the standard list prices on 23 December 2026. Other models count tokens differently, and batch or caching discounts would lower their cost. I compared price here, not quality. Screenshot cropped to the charts; captured 23 December 2026.</sub>
+
 ### Rule 1: 📦 One envelope, many questions (the biggest saving)
 
 Your document (the "state") is usually the expensive part. If you ask 13 questions in 13 calls, you pay for the document 13 times. **Put all questions in one call** and you pay once.
@@ -268,6 +290,8 @@ flowchart TD
 | 📑 Form / invoice reader | pick the right value from candidates code found | Choice |
 | ✅ AI fact-checker | does this source support this sentence? | Noul |
 | 🧑‍💼 Resume screener | fit per skill, then code weights them | Score per skill |
+| 🌐 Translation checker | does this line keep the meaning, does it sound natural | Score per line ([real example](#-first-a-real-bill-122-million-tokens-for-461)) |
+| 📝 Content quality check | is this product text, help page or subtitle clear and correct | Score + Noul per item |
 
 Browse the ready-made recipes: https://docs.typesafe.ai/ → **Cookbooks**.
 
@@ -316,4 +340,4 @@ Browse the ready-made recipes: https://docs.typesafe.ai/ → **Cookbooks**.
 
 **Licence:** the text, diagrams and example code are [MIT licensed](LICENSE). The screenshots in `assets/screens` show TypeSafe's own websites, belong to TypeSafe and are not covered by it.
 
-<sub>Unofficial community guide by [@mrinalsinghraja](https://github.com/mrinalsinghraja). Not affiliated with TypeSafe AI. Screenshots show docs.typesafe.ai and console.typesafe.ai as of Sept 2026. Prices and numbers come from TypeSafe's public cookbooks and may change, so check the official docs.</sub>
+<sub>Unofficial community guide by [@mrinalsinghraja](https://github.com/mrinalsinghraja). Not affiliated with TypeSafe AI. Screenshots show docs.typesafe.ai and console.typesafe.ai as of Sept 2026, and my own usage page as of Dec 2026. Prices and numbers come from TypeSafe's public cookbooks and may change, so check the official docs.</sub>
